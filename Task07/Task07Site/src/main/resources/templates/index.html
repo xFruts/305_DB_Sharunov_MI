@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Отчет по студентам</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Список студентов</h1>
+
+    <form th:action="@{/}" method="get" class="form-group">
+        <label for="groupSelect">Выберите группу:</label>
+        <select id="groupSelect" name="groupNumber" onchange="this.form.submit()">
+            <option value="" th:selected="${selectedGroup == ''}">Все группы</option>
+            <option th:each="group : ${groupOptions}"
+                    th:value="${group.key}"
+                    th:text="${group.value}"
+                    th:selected="${group.key == selectedGroup}"></option>
+        </select>
+    </form>
+
+    <p th:text="${countInfo}"></p>
+
+    <table class="student-table">
+        <thead>
+        <tr>
+            <th>Номер группы</th>
+            <th>Направление</th>
+            <th>ФИО</th>
+            <th>Пол</th>
+            <th>Дата рождения</th>
+            <th>Студ. билет</th>
+        </tr>
+        </thead>
+        <tbody id="studentTableBody">
+        <tr th:each="student : ${students}">
+            <td th:text="${student.group.groupNumber}"></td>
+            <td th:text="${student.group.direction}"></td>
+            <td th:text="${student.fullName}"></td>
+            <td th:text="${student.gender}"></td>
+            <!-- Выводим LocalDate в стандартном ISO-формате, чтобы избежать ошибки #temporals -->
+            <td th:text="${student.birthDate}"></td>
+            <td th:text="${student.studentId}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
