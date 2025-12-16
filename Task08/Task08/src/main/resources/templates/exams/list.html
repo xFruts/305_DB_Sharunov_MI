@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Экзамены студента</title>
+</head>
+<body>
+<h1>
+    Экзамены студента
+    <span th:text="${student.lastName + ' ' + student.firstName + ' ' + (student.middleName == null ? '' : student.middleName)}"></span>
+    (группа <span th:text="${student.group.code}"></span>)
+</h1>
+
+<p>
+    Номер студенческого:
+    <strong th:text="${student.studentCardNumber}"></strong>
+</p>
+
+<p>
+    <a th:href="@{/students}">К списку студентов</a>
+</p>
+
+<p>
+    <a th:href="@{'/students/' + ${student.id} + '/exams/new'}">Добавить экзамен</a>
+</p>
+
+<table border="1" cellpadding="5" cellspacing="0" style="margin-top: 1rem;">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Дисциплина</th>
+        <th>Дата экзамена</th>
+        <th>Оценка</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${exams == null or exams.isEmpty()}">
+        <td colspan="5">Экзамены не найдены</td>
+    </tr>
+    <tr th:each="exam, iterStat : ${exams}">
+        <td th:text="${iterStat.index + 1}"></td>
+        <td th:text="${exam.discipline.name}"></td>
+        <td th:text="${#temporals.format(exam.examDate, 'dd.MM.yyyy')}"></td>
+        <td th:text="${exam.grade}"></td>
+        <td>
+            <a th:href="@{'/students/' + ${student.id} + '/exams/' + ${exam.id} + '/edit'}">Редактировать</a>
+            |
+            <a th:href="@{'/students/' + ${student.id} + '/exams/' + ${exam.id} + '/delete'}">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

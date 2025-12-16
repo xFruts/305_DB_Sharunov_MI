@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Удаление группы</title>
+</head>
+<body>
+<h1>Удаление группы</h1>
+
+<p>
+    Вы действительно хотите удалить группу
+    <strong th:text="${group.code}"></strong>
+    (программа: <span th:text="${group.program}"></span>, годы: <span th:text="${group.startYear}"></span> - <span th:text="${group.endYear}"></span>)?
+</p>
+
+<form th:action="@{'/groups/' + ${group.id} + '/delete'}" method="post">
+    <button type="submit">Удалить</button>
+    <a th:href="@{/groups}">Отмена</a>
+</form>
+
+</body>
+</html>
+

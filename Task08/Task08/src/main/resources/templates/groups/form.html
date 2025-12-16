@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${group.id} == null ? 'Добавление группы' : 'Редактирование группы'"></title>
+</head>
+<body>
+<h1 th:text="${group.id} == null ? 'Добавление группы' : 'Редактирование группы'"></h1>
+
+<form th:object="${group}"
+      th:action="${group.id} == null ? '/groups' : '/groups/' + group.id"
+      method="post">
+
+    <div>
+        <label for="code">Код группы:</label>
+        <input id="code" type="text" th:field="*{code}" required/>
+    </div>
+
+    <div>
+        <label for="program">Образовательная программа:</label>
+        <input id="program" type="text" th:field="*{program}" required/>
+    </div>
+
+    <div>
+        <label for="startYear">Год начала обучения:</label>
+        <input id="startYear" type="number" th:field="*{startYear}" required/>
+    </div>
+
+    <div>
+        <label for="endYear">Год окончания обучения:</label>
+        <input id="endYear" type="number" th:field="*{endYear}"/>
+    </div>
+
+    <div style="margin-top: 1rem;">
+        <button type="submit">Сохранить</button>
+        <a th:href="@{/groups}">Отмена</a>
+    </div>
+</form>
+
+</body>
+</html>
+

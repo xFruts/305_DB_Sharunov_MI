@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Удаление студента</title>
+</head>
+<body>
+<h1>Удаление студента</h1>
+
+<p>
+    Вы действительно хотите удалить студента
+    <strong th:text="${student.lastName + ' ' + student.firstName + ' ' + (student.middleName == null ? '' : student.middleName)}"></strong>
+    из группы
+    <strong th:text="${student.group.code}"></strong>
+    (№ студенческого: <span th:text="${student.studentCardNumber}"></span>)?
+</p>
+
+<form th:action="@{'/students/' + ${student.id} + '/delete'}" method="post">
+    <button type="submit">Удалить</button>
+    <a th:href="@{/students}">Отмена</a>
+</form>
+
+</body>
+</html>

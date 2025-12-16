@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Список студентов</title>
+</head>
+<body>
+<h1>Список студентов</h1>
+
+<p>
+    <a th:href="@{/groups}">Управление группами</a>
+</p>
+
+<div>
+    <form th:action="@{/students}" method="get">
+        <label for="groupSelect">Фильтр по группе:</label>
+        <select id="groupSelect" name="group">
+            <option value="" th:selected="${selectedGroup} == null or ${selectedGroup} == ''">Все группы</option>
+            <option th:each="group : ${groups}"
+                    th:value="${group.code}"
+                    th:text="${group.code}"
+                    th:selected="${selectedGroup} != null and ${selectedGroup.equals(group.code)}">
+            </option>
+        </select>
+        <button type="submit">Применить</button>
+        <a th:href="@{/students}">Сбросить</a>
+    </form>
+</div>
+
+<div style="margin-top: 1rem;" th:if="${selectedGroup} != null and ${selectedGroup} != ''">
+    Показаны студенты группы <strong th:text="${selectedGroup}"></strong>
+</div>
+
+<div style="margin-top: 1rem;">
+    <a th:href="@{/students/new}">Добавить студента</a>
+</div>
+
+<table border="1" cellpadding="5" cellspacing="0" style="margin-top: 1rem;">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>ФИО</th>
+        <th>Пол</th>
+        <th>Дата рождения</th>
+        <th>№ студенческого</th>
+        <th>Группа</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${students} == null or ${students.isEmpty()}">
+        <td colspan="7">Студенты не найдены</td>
+    </tr>
+    <tr th:each="student, iterStat : ${students}">
+        <td th:text="${iterStat.index + 1}"></td>
+        <td th:text="${student.lastName + ' ' + student.firstName + ' ' + (student.middleName == null ? '' : student.middleName)}"></td>
+        <td th:text="${student.gender}"></td>
+        <td th:text="${#temporals.format(student.birthDate, 'dd.MM.yyyy')}"></td>
+        <td th:text="${student.studentCardNumber}"></td>
+        <td th:text="${student.group.code}"></td>
+        <td>
+            <a th:href="@{'/students/' + ${student.id} + '/exams'}">Экзамены</a>
+            |
+            <a th:href="@{'/students/' + ${student.id} + '/edit'}">Редактировать</a>
+            |
+            <a th:href="@{'/students/' + ${student.id} + '/delete'}">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

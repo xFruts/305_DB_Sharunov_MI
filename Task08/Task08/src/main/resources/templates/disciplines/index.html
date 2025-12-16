@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Справочник дисциплин</title>
+</head>
+<body>
+<h1>Справочник дисциплин</h1>
+
+<p>
+    <a th:href="@{/students}">К студентам</a>
+    |
+    <a th:href="@{/groups}">К группам</a>
+</p>
+
+<div style="margin-top: 1rem;">
+    <a th:href="@{/disciplines/new}">Добавить дисциплину</a>
+</div>
+
+<table border="1" cellpadding="5" cellspacing="0" style="margin-top: 1rem;">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Название</th>
+        <th>Направление</th>
+        <th>Курс</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${disciplines} == null or ${disciplines.isEmpty()}">
+        <td colspan="5">Дисциплины не найдены</td>
+    </tr>
+    <tr th:each="discipline, iterStat : ${disciplines}">
+        <td th:text="${iterStat.index + 1}"></td>
+        <td th:text="${discipline.name}"></td>
+        <td th:text="${discipline.program}"></td>
+        <td th:text="${discipline.course}"></td>
+        <td>
+            <a th:href="@{'/disciplines/' + ${discipline.id} + '/edit'}">Редактировать</a>
+            |
+            <a th:href="@{'/disciplines/' + ${discipline.id} + '/delete'}">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

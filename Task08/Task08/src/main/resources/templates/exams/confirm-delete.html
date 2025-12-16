@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Удаление экзамена</title>
+</head>
+<body>
+<h1>Удаление экзамена</h1>
+<p>
+    Вы действительно хотите удалить экзамен по дисциплине
+    <strong th:text="${exam.discipline.name}"></strong>
+    от
+    <span th:text="${#temporals.format(exam.examDate, 'dd.MM.yyyy')}"></span>
+    у студента
+    <strong th:text="${student.lastName + ' ' + student.firstName + ' ' + (student.middleName == null ? '' : student.middleName)}"></strong>?
+</p>
+
+<form th:action="@{'/students/' + ${student.id} + '/exams/' + ${exam.id} + '/delete'}" method="post">
+    <button type="submit">Удалить</button>
+    <a th:href="@{'/students/' + ${student.id} + '/exams'}">Отмена</a>
+</form>
+</body>
+</html>

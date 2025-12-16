@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Группы</title>
+</head>
+<body>
+<h1>Список групп</h1>
+
+<p>
+    <a th:href="@{/students}">К студентам</a>
+    |
+    <a th:href="@{/groups/new}">Добавить группу</a>
+</p>
+
+<table border="1" cellpadding="5" cellspacing="0" style="margin-top: 1rem;">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Код</th>
+        <th>Программа</th>
+        <th>Начало</th>
+        <th>Окончание</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${groups} == null or ${groups.isEmpty()}">
+        <td colspan="6">Группы не найдены</td>
+    </tr>
+    <tr th:each="group, iterStat : ${groups}">
+        <td th:text="${iterStat.index + 1}"></td>
+        <td th:text="${group.code}"></td>
+        <td th:text="${group.program}"></td>
+        <td th:text="${group.startYear}"></td>
+        <td th:text="${group.endYear}"></td>
+        <td>
+            <a th:href="@{'/groups/' + ${group.id} + '/edit'}">Редактировать</a>
+            |
+            <a th:href="@{'/groups/' + ${group.id} + '/delete'}">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
+

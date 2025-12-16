@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${exam.id} == null ? 'Добавление экзамена' : 'Редактирование экзамена'"></title>
+</head>
+<body>
+<h1 th:text="${exam.id} == null ? 'Добавление экзамена' : 'Редактирование экзамена'"></h1>
+
+<h2>
+    Студент:
+    <span th:text="${student.lastName} + ' ' + ${student.firstName} + ' ' + (${student.middleName} == null ? '' : student.middleName)"></span>
+    (группа <span th:text="${student.group.code}"></span>)
+</h2>
+
+<p>
+    <a th:href="@{'/students/' + ${student.id} + '/exams'}">К списку экзаменов</a>
+</p>
+
+<form th:object="${exam}"
+      th:action="${exam.id} == null ? '/students/' + ${student.id} + '/exams' : '/students/' + ${student.id} + '/exams/' + ${exam.id}"
+      method="post">
+
+    <div>
+        <label for="disciplineSelect">Дисциплина:</label>
+        <select id="disciplineSelect" th:field="*{discipline}" required>
+            <option th:each="discipline : ${disciplines}"
+                    th:value="${discipline.id}"
+                    th:text="${discipline.name} + ' (' + ${discipline.program} + ', курс ' + ${discipline.course} + ')'">
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label for="examDate">Дата экзамена:</label>
+        <input id="examDate" type="date" th:field="*{examDate}" required/>
+    </div>
+
+    <div>
+        <label for="grade">Оценка:</label>
+        <input id="grade" type="number" min="2" max="5" th:field="*{grade}" required/>
+    </div>
+
+    <div style="margin-top: 1rem;">
+        <button type="submit">Сохранить</button>
+        <a th:href="@{'/students/' + ${student.id} + '/exams'}">Отмена</a>
+    </div>
+</form>
+
+</body>
+</html>

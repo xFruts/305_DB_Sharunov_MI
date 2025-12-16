@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${student.id} == null ? 'Добавление студента' : 'Редактирование студента'"></title>
+</head>
+<body>
+<h1 th:text="${student.id} == null ? 'Добавление студента' : 'Редактирование студента'"></h1>
+
+<form th:object="${student}"
+      th:action="${student.id} == null ? '/students' : '/students/' + student.id"
+      method="post">
+
+    <div>
+        <label for="lastName">Фамилия:</label>
+        <input id="lastName" type="text" th:field="*{lastName}" required/>
+    </div>
+
+    <div>
+        <label for="firstName">Имя:</label>
+        <input id="firstName" type="text" th:field="*{firstName}" required/>
+    </div>
+
+    <div>
+        <label for="middleName">Отчество:</label>
+        <input id="middleName" type="text" th:field="*{middleName}"/>
+    </div>
+
+    <div>
+        <label>Пол:</label>
+        <label>
+            <input type="radio" th:field="*{gender}" value="M"/> М
+        </label>
+        <label>
+            <input type="radio" th:field="*{gender}" value="F"/> Ж
+        </label>
+    </div>
+
+    <div>
+        <label for="birthDate">Дата рождения:</label>
+        <input id="birthDate" type="date" th:field="*{birthDate}" required/>
+    </div>
+
+    <div>
+        <label for="studentCardNumber">№ студенческого:</label>
+        <input id="studentCardNumber" type="text" th:field="*{studentCardNumber}" required/>
+    </div>
+
+    <div>
+        <label for="groupSelect">Группа:</label>
+        <select id="groupSelect" th:field="*{group}" required>
+            <option th:each="group : ${groups}"
+                    th:value="${group.id}"
+                    th:text="${group.code + ' (' + group.program + ', ' + group.startYear + '-' + group.endYear + ')'}">
+            </option>
+        </select>
+    </div>
+
+    <div style="margin-top: 1rem;">
+        <button type="submit">Сохранить</button>
+        <a th:href="@{/students}">Отмена</a>
+    </div>
+</form>
+
+</body>
+</html>
